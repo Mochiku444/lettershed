@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LETTERSHED — Lose a Letter, Keep the Word</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-graphics="high">
+
+  <header id="topbar">
+    <div class="logo">LETTER<span>SHED</span></div>
+    <div class="top-actions">
+      <button id="sound-btn" class="icon-btn" aria-label="Toggle sound">🔊 Sound</button>
+    </div>
+  </header>
+
+  <!-- MENU / HOW TO PLAY -->
+  <main id="screen-menu" class="screen">
+    <h1 class="big-title">Lose a letter.<br>Keep the word.</h1>
+    <section class="howto card">
+      <h2>How to play</h2>
+      <ol>
+        <li>You start with a long word, like <b>STARTLING</b>.</li>
+        <li>Play a <b>new real word</b> using its letters <b>minus exactly one</b> — rearrange the rest freely. STARTLING → STARTING (the L was shed!).</li>
+        <li>Keep shedding, one letter per word, until only a <b>3-letter word</b> remains.</li>
+        <li>Every guess tells you exactly what is wrong. Hints cost points. Fast, clean chains earn ★★★.</li>
+      </ol>
+      <p class="controls-line"><b>Controls:</b> type with your keyboard (or tap the letter tiles), <b>Enter</b> plays the word, <b>Backspace</b> deletes, <b>H</b> asks for a hint.</p>
+    </section>
+
+    <section class="card menu-actions">
+      <h2>Play</h2>
+      <div id="campaign-map" class="campaign-map" aria-label="Campaign puzzles"></div>
+      <div class="row-buttons">
+        <button id="daily-btn" class="btn primary">📅 Daily Shed</button>
+        <button id="zen-btn" class="btn">🌿 Zen — endless sheds</button>
+      </div>
+      <p id="progress-line" class="muted"></p>
+    </section>
+
+    <section class="card settings-card">
+      <h2>Settings</h2>
+      <label class="setting-row">Graphics
+        <span class="seg" role="group" aria-label="Graphics preset">
+          <button data-preset="low" class="seg-btn">Low</button>
+          <button data-preset="medium" class="seg-btn">Medium</button>
+          <button data-preset="high" class="seg-btn">High</button>
+        </span>
+      </label>
+      <p class="muted small">Graphics presets live here in the menu — never in the middle of a puzzle.</p>
+    </section>
+  </main>
+
+  <!-- PLAY -->
+  <main id="screen-play" class="screen hidden">
+    <div class="play-head">
+      <button id="quit-btn" class="btn small">← Menu</button>
+      <div class="stat">Puzzle <b id="stat-puzzle">1</b></div>
+      <div class="stat">Score <b id="stat-score">0</b></div>
+      <div class="stat">Time <b id="stat-time">0:00</b></div>
+    </div>
+
+    <div id="trail" class="trail" aria-label="Your chain so far"></div>
+
+    <div class="current-zone card">
+      <div class="zone-label">Shed one letter from</div>
+      <div id="current-word" class="tiles" aria-live="polite"></div>
+      <div class="zone-label small">Shed pile: <span id="shed-pile" class="shed-pile">—</span></div>
+    </div>
+
+    <div class="guess-zone card">
+      <div id="guess-tiles" class="tiles guess" aria-live="polite"></div>
+      <div class="guess-actions">
+        <button id="clear-btn" class="btn small">Clear</button>
+        <button id="hint-btn" class="btn small">💡 Hint (−25)</button>
+        <button id="play-btn" class="btn primary">Shed it! ⏎</button>
+      </div>
+      <p id="feedback" class="feedback" aria-live="polite">Type a word with one letter less.</p>
+      <div id="tile-keyboard" class="tile-keyboard" aria-label="Letter tiles"></div>
+    </div>
+  </main>
+
+  <!-- END OF PUZZLE -->
+  <main id="screen-end" class="screen hidden">
+    <h1 class="big-title" id="end-title">Puzzle complete! 🎉</h1>
+    <div class="card end-card">
+      <div id="end-stars" class="end-stars">★★★</div>
+      <p id="end-score" class="end-score"></p>
+      <div class="zone-label">Your shed chain</div>
+      <div id="end-chain" class="trail end"></div>
+      <p id="end-note" class="muted"></p>
+      <div class="row-buttons">
+        <button id="next-btn" class="btn primary">Next puzzle →</button>
+        <button id="replay-btn" class="btn">↻ Replay</button>
+        <button id="end-menu-btn" class="btn">Menu</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot muted small">LETTERSHED — an original word game. Every puzzle is guaranteed solvable: a full shed chain always exists.</footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

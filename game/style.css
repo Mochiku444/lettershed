@@ -1,0 +1,113 @@
+/* LETTERSHED style — pastel garden palette, distinct per project:
+   mint #C8E6D5, lavender #D8C7F0, cream #FFF3DF, pastel pink #F3C9DC,
+   deep plum text #514064. No orange. */
+:root {
+  --mint: #c8e6d5;
+  --lavender: #d8c7f0;
+  --cream: #fff3df;
+  --pink: #f3c9dc;
+  --plum: #514064;
+  --plum-soft: #6f6390;
+  --paper: #fffaf0;
+  --good: #2e7d5b;
+  --bad: #b23a6d;
+  --radius: 18px;
+  --shadow: 0 8px 24px rgba(81, 64, 100, 0.16);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, var(--mint) 0%, var(--cream) 55%, var(--pink) 130%);
+  color: var(--plum);
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#app { max-width: 880px; margin: 0 auto; padding: clamp(10px, 2.5vw, 24px); }
+#topbar { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 900; font-size: clamp(20px, 3.4vw, 30px); letter-spacing: 2px; }
+.logo span { color: var(--plum-soft); background: var(--lavender); padding: 0 8px; border-radius: 8px; }
+.icon-btn, .btn {
+  font: inherit; cursor: pointer; border: 2px solid var(--plum);
+  background: var(--paper); color: var(--plum); border-radius: 999px;
+  padding: 10px 18px; min-height: 44px; font-weight: 700;
+}
+.btn.primary { background: var(--lavender); }
+.btn.small { padding: 6px 14px; min-height: 44px; }
+.btn:hover, .icon-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.screen { margin-top: 14px; }
+.hidden { display: none !important; }
+.big-title { font-size: clamp(28px, 5.4vw, 46px); line-height: 1.08; margin: 10px 0 16px; }
+.card {
+  background: rgba(255, 250, 240, 0.92); border: 2px solid rgba(81, 64, 100, 0.25);
+  border-radius: var(--radius); padding: clamp(14px, 3vw, 24px); margin-bottom: 16px;
+}
+[data-graphics="high"] .card { box-shadow: var(--shadow); }
+h2 { margin: 0 0 10px; font-size: clamp(18px, 3vw, 24px); }
+.howto ol { margin: 0; padding-left: 22px; line-height: 1.55; font-size: clamp(15px, 2.4vw, 18px); }
+.controls-line { line-height: 1.5; }
+.muted { color: var(--plum-soft); }
+.small { font-size: 13px; }
+.campaign-map { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.puzzle-btn {
+  font: inherit; cursor: pointer; width: 64px; height: 64px; border-radius: 16px;
+  border: 2px solid var(--plum); background: var(--mint); font-weight: 800;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+}
+.puzzle-btn .stars { font-size: 11px; color: var(--plum-soft); }
+.puzzle-btn.locked { opacity: 0.45; cursor: not-allowed; background: var(--cream); }
+.row-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; }
+.seg { display: inline-flex; border: 2px solid var(--plum); border-radius: 999px; overflow: hidden; }
+.seg-btn { font: inherit; cursor: pointer; border: 0; background: var(--paper); padding: 10px 16px; min-height: 44px; font-weight: 700; }
+.seg-btn.active { background: var(--lavender); }
+.play-head { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.stat { background: rgba(255,250,240,.9); border: 2px solid rgba(81,64,100,.25); border-radius: 999px; padding: 8px 14px; }
+.trail { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; min-height: 38px; }
+.trail .chip {
+  background: var(--paper); border: 2px solid var(--plum-soft); border-radius: 999px;
+  padding: 6px 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+}
+.trail .chip.current { background: var(--lavender); border-color: var(--plum); }
+.trail .arrow { color: var(--plum-soft); font-weight: 900; }
+.trail .shed-mark { color: var(--bad); font-size: 12px; font-weight: 700; }
+.current-zone { text-align: center; }
+.zone-label { font-weight: 700; color: var(--plum-soft); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-size: 13px; }
+.tiles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 58px; }
+.tile {
+  width: clamp(40px, 8.5vw, 56px); height: clamp(48px, 10vw, 64px);
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper); border: 2.5px solid var(--plum); border-radius: 12px;
+  font-size: clamp(22px, 4.6vw, 32px); font-weight: 900; text-transform: uppercase;
+}
+[data-graphics="high"] .tile { box-shadow: 0 4px 0 var(--plum-soft); }
+.tile.shed-away { background: var(--pink); }
+@keyframes shedfall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(46px) rotate(24deg); opacity: 0; }
+}
+[data-graphics="high"] .tile.falling, [data-graphics="medium"] .tile.falling { animation: shedfall 0.55s ease-in forwards; }
+.shed-pile { color: var(--bad); font-weight: 900; letter-spacing: 3px; text-transform: uppercase; }
+.guess-zone { text-align: center; }
+.tiles.guess .tile { background: var(--mint); border-style: dashed; }
+.tiles.guess .tile.filled { border-style: solid; background: var(--lavender); }
+.guess-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.feedback { min-height: 26px; font-weight: 700; font-size: clamp(15px, 2.6vw, 18px); }
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+.tile-keyboard { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+.key-btn {
+  font: inherit; cursor: pointer; min-width: 48px; min-height: 48px; padding: 6px 10px;
+  border-radius: 12px; border: 2px solid var(--plum); background: var(--paper);
+  font-weight: 900; font-size: 18px; text-transform: uppercase;
+}
+.key-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.end-card { text-align: center; }
+.end-stars { font-size: clamp(34px, 7vw, 54px); color: #d9a62e; letter-spacing: 6px; }
+.end-score { font-size: clamp(18px, 3.4vw, 24px); font-weight: 800; }
+.trail.end { justify-content: center; }
+.foot { text-align: center; padding: 10px 0 18px; }
+@media (max-width: 520px) {
+  .puzzle-btn { width: 56px; height: 56px; }
+  .setting-row { flex-direction: column; align-items: flex-start; }
+}
